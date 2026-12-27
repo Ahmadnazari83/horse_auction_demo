@@ -175,7 +175,23 @@ let wallet=12500000,reserved=0,selectedHorse=null,activeTab="auction1",picks=[],
 let courseIndex=0,horseIndex=0,auctionRound=1,auctionStarted=false,currentBid=50000,currentBidder="—",currentHorseClosed=false;
 const courseCount=6, excludedHorseNumbers=[4,8,12]; // نمونه: اسب‌های کنارگذاشته‌شده در مدل دوم
 const fmt=n=>Math.round(n).toLocaleString('fa-IR');
-function horsesForCourse(){return horses;} // در نسخه واقعی، هر کورس فهرست مستقل اسب‌های خودش را دارد.
+const horses = [
+{n:1,name:"آذرخش",owner:"امیر رضایی",color:"#28785e",rank:"۱",pre:"۲٫۱",mid:"۱٫۹",pi:"۱٫۵"},
+{n:2,name:"تندر",owner:"علی محمدی",color:"#a64d51",rank:"۲",pre:"۲٫۳",mid:"۱٫۸",pi:"۱٫۴"},
+{n:3,name:"شهاب",owner:"حسین کریمی",color:"#526885",rank:"۳",pre:"۲٫۵",mid:"۲٫۰",pi:"۱٫۶"},
+{n:4,name:"رعد",owner:"رضا احمدی",color:"#8b6a45",rank:"۴",pre:"۲٫۴",mid:"۱٫۹",pi:"۱٫۵"},
+{n:5,name:"باران",owner:"مهدی صالحی",color:"#725a91",rank:"۵",pre:"۲٫۶",mid:"۲٫۱",pi:"۱٫۷"},
+{n:6,name:"سپهر",owner:"محمد رضایی",color:"#397d91",rank:"۶",pre:"۲٫۲",mid:"۱٫۸",pi:"۱٫۴"},
+{n:7,name:"آریا",owner:"حامد مرادی",color:"#9b7541",rank:"۷",pre:"۲٫۷",mid:"۲٫۲",pi:"۱٫۸"},
+{n:8,name:"طوفان",owner:"سعید احمدی",color:"#536b55",rank:"۸",pre:"۲٫۸",mid:"۲٫۱",pi:"۱٫۶"},
+{n:9,name:"الماس",owner:"رضا کریمی",color:"#536b9a",rank:"۹",pre:"۲٫۳",mid:"۱٫۹",pi:"۱٫۵"},
+{n:10,name:"پیشتاز",owner:"امیر محمدی",color:"#a35e45",rank:"۱۰",pre:"۲٫۵",mid:"۲٫۰",pi:"۱٫۶"},
+{n:11,name:"سلطان",owner:"علی رضایی",color:"#786044",rank:"۱۱",pre:"۲٫۹",mid:"۲٫۳",pi:"۱٫۸"},
+{n:12,name:"سپید",owner:"حسین احمدی",color:"#71818b",rank:"۱۲",pre:"۲٫۴",mid:"۱٫۹",pi:"۱٫۵"},
+{n:13,name:"قهرمان",owner:"مهدی کریمی",color:"#9b536d",rank:"۱۳",pre:"۲٫۶",mid:"۲٫۱",pi:"۱٫۷"},
+{n:14,name:"پایدار",owner:"محمد صالحی",color:"#526885",rank:"۱۴",pre:"۲٫۸",mid:"۲٫۲",pi:"۱٫۸"}
+];
+ function horsesForCourse(){return horses;} // در نسخه واقعی، هر کورس فهرست مستقل اسب‌های خودش را دارد.
 function currentHorse(){return horsesForCourse()[horseIndex]||null;}
 function renderHorses(){
  const h=currentHorse();
