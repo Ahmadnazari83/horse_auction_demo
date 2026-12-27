@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#414B57">
+<title>اسب‌دوانی | سامانه حراجی و پیش‌بینی مسابقات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{
+ --cream:#F8EEE4;--silver:#D0CECE;--stone:#AFAAA7;--blue:#526885;--ink:#414B57;
+ --paper:#fffdfa;--line:#e7e2dc;--muted:#7d858d;--green:#28785e;--red:#b64e52;
+ --shadow:0 12px 35px rgba(65,75,87,.09);--radius:20px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f3f0;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+a{color:inherit;text-decoration:none}.container{width:min(1180px,calc(100% - 32px));margin:auto}
+.topline{background:var(--ink);color:#fff;font-size:12px;padding:8px 0}.topline .container{display:flex;justify-content:space-between;gap:12px}
+header{background:rgba(248,238,228,.94);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(65,75,87,.08)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;white-space:nowrap}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:22px}
+.navlinks{display:flex;align-items:center;gap:25px;font-size:14px;color:#59636d}.navlinks a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:10px}.wallet-mini{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 13px;font-size:13px}
+.btn{border-radius:13px;padding:11px 17px;font-weight:700;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 7px 16px rgba(82,104,133,.18)}.btn-primary:hover{background:#435a77;transform:translateY(-2px)}
+.btn-light{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-dark{background:var(--ink);color:white}
+.btn-sm{padding:8px 12px;font-size:12px;border-radius:10px}
+.menu-toggle{display:none;background:transparent;font-size:24px;color:var(--ink)}
+.hero{padding:42px 0 26px;background:linear-gradient(120deg,var(--cream),#f2f0ec 58%,#e6e8e8);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);background:#fff;border:1px solid #e8e4de;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:700}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#c95a5a;box-shadow:0 0 0 5px rgba(201,90,90,.12)}
+h1{font-size:clamp(30px,4.2vw,52px);line-height:1.45;margin:18px 0 12px;letter-spacing:-1.3px}
+.hero p{color:#69727b;line-height:2;font-size:15px;max-width:570px;margin:0 0 22px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:25px;margin-top:27px;flex-wrap:wrap}.stat strong{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.hero-art{min-height:290px;position:relative;display:grid;place-items:center}
+.track{width:min(390px,100%);height:250px;border-radius:48% 48% 22px 22px;background:linear-gradient(150deg,#526885,#414b57);position:relative;overflow:hidden;box-shadow:0 25px 55px rgba(65,75,87,.22)}
+.track:before,.track:after{content:"";position:absolute;border:1px solid rgba(248,238,228,.28);border-radius:50%;inset:23px 42px}
+.track:after{inset:50px 72px}
+.horse-emoji{position:absolute;font-size:112px;left:50%;top:46%;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 8px #25313d55)}
+.track-label{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:13px}
+.float-card{position:absolute;background:#fff;border:1px solid #ece8e2;box-shadow:var(--shadow);border-radius:16px;padding:12px 15px;font-size:12px}
+.float-card b{display:block;font-size:16px;margin-top:3px}.fc-one{top:12px;right:0}.fc-two{bottom:4px;left:0}
+.section{padding:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+.section-head h2{margin:0;font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:6px 11px;background:#edf0f3;color:var(--blue);font-size:11px;font-weight:700}
+.race-overview{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+.info-card,.panel,.horse-card,.game-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.info-card{padding:17px;display:flex;align-items:center;gap:13px}.info-icon{width:43px;height:43px;border-radius:14px;background:var(--cream);display:grid;place-items:center;font-size:20px}
+.info-card small{color:var(--muted);display:block}.info-card b{font-size:17px}
+.race-toolbar{margin:24px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{padding:10px 15px;border-radius:12px;background:#e9e7e3;color:#69727b;font-size:13px;font-weight:700}.tab.active{background:var(--ink);color:#fff}
+.race-select{padding:10px 13px;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink)}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:18px;align-items:start}
+.game-main{min-width:0}.game-card{padding:19px}.game-title{display:flex;justify-content:space-between;align-items:start;gap:15px;margin-bottom:15px}.game-title h3{margin:0;font-size:18px}.game-title p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.horse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.horse-card{padding:14px;box-shadow:none;transition:.2s;position:relative;overflow:hidden}.horse-card:hover{transform:translateY(-3px);border-color:#b9c3cf}
+.horse-top{display:flex;justify-content:space-between;align-items:center}.silk{width:38px;height:43px;border-radius:11px 11px 7px 7px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;position:relative}
+.silk:before{content:"";position:absolute;top:-6px;width:16px;height:10px;border-radius:8px 8px 2px 2px;background:inherit}
+.horse-name{font-weight:800;margin:12px 0 2px}.horse-meta{font-size:11px;color:var(--muted)}
+.horse-price{margin-top:13px;padding-top:10px;border-top:1px solid #eee9e3;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.price{font-weight:800;color:var(--blue);font-size:14px}.horse-card.selected{border:2px solid var(--blue);background:#f5f7f9}
+.select-horse{width:100%;margin-top:10px;padding:8px;border-radius:10px;background:#edf0f3;color:var(--blue);font-size:12px;font-weight:700}
+.select-horse:hover{background:var(--blue);color:#fff}
+.sidebar{display:grid;gap:14px}.panel{padding:17px}.panel h3{margin:0 0 13px;font-size:16px}
+.countdown{background:var(--ink);color:#fff;border-radius:16px;padding:16px;text-align:center}.countdown small{color:#cbd2d9}.timer{font-size:35px;font-weight:800;letter-spacing:2px}.timer-note{font-size:11px;color:#d9dfe5}
+.wallet-box{background:var(--cream);border-radius:14px;padding:13px}.wallet-box span{font-size:11px;color:var(--muted)}.wallet-box strong{display:block;font-size:21px;margin-top:3px}
+.input-row{display:flex;gap:8px;margin-top:10px}.input-row input,.field{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none}.input-row input:focus,.field:focus{border-color:var(--blue)}
+.activity-list{display:grid;gap:10px}.activity{display:flex;justify-content:space-between;gap:8px;font-size:12px}.activity span{color:var(--muted)}
+.my-picks{display:grid;gap:9px}.pick-row{display:flex;align-items:center;gap:9px;padding:9px;background:#f7f5f2;border-radius:12px;font-size:12px}.pick-row .silk{width:29px;height:33px;font-size:13px;flex-shrink:0}.pick-row div:nth-child(2){flex:1}.pick-row small{display:block;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:640px;text-align:right;font-size:13px}th{background:#edf0f3;color:#53606d;font-weight:700}td,th{padding:12px 14px;border-bottom:1px solid #eee9e3}tr:last-child td{border:0}.rank{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#edf0f3;font-weight:800}
+.odds{display:inline-block;background:var(--cream);padding:5px 9px;border-radius:8px;font-weight:700;color:var(--blue)}
+.prediction-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.prediction-card{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}.prediction-card h4{margin:0 0 5px}.prediction-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 12px}.prediction-card .field{margin:7px 0}.horse-select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:white}
+.admin-strip{margin-top:22px;background:#e9edf0;border:1px dashed #9ba8b5;padding:16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+footer{background:var(--ink);color:#fff;padding:35px 0;margin-top:35px}.footer-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-grid p{color:#c6cbd0;font-size:12px;line-height:2;max-width:400px}.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#d5d9de}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:60;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:#20283288;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal-backdrop.open{display:flex}.modal{width:min(460px,100%);background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 25px 80px #17202b55}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.close{background:#eee;border-radius:9px;width:32px;height:32px}
+.queue-card{padding:10px;border:1px solid var(--line);border-radius:13px;background:#fff;opacity:.72}.queue-card.current{opacity:1;border:2px solid var(--blue);background:#f1f4f7}.queue-card.done{opacity:.55;background:#f1f0ed}.queue-card.reserved{border-style:dashed}.queue-state{font-size:10px;color:var(--muted);margin-top:5px}.hidden{display:none!important}.muted{color:var(--muted)}.admin-view{background:#f0f2f3;border:1px solid #dce1e5;border-radius:18px;padding:18px;margin-top:18px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr .8fr}.game-layout{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,1fr)}.horse-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.container{width:min(100% - 22px,1180px)}.topline .container span:last-child{display:none}.nav{height:64px}.navlinks{display:none;position:absolute;top:64px;right:0;left:0;background:var(--cream);padding:18px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu-toggle{display:block}.wallet-mini{display:none}.nav-actions .btn{padding:9px 11px;font-size:12px}.brand{font-size:17px}.brand-mark{width:36px;height:36px}.hero{padding:30px 0 20px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:210px;order:-1}.track{height:190px;width:270px}.horse-emoji{font-size:85px}.float-card{font-size:10px}.fc-one{right:4%}.fc-two{left:4%}h1{font-size:30px}.hero p{font-size:13px}.hero-stats{gap:17px}.section{padding:27px 0}.section-head h2{font-size:19px}.race-overview{grid-template-columns:1fr 1fr}.race-overview .info-card:last-child{grid-column:span 2}.race-toolbar{align-items:stretch}.tabs{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.tab{font-size:12px}.race-select{width:100%}.game-card{padding:13px}.horse-grid{gap:8px}.horse-card{padding:11px}.sidebar{grid-template-columns:1fr}.prediction-grid{grid-template-columns:1fr}.admin-strip{align-items:flex-start;flex-direction:column}.footer-grid{display:block}.footer-links{margin-top:18px}}
+</style>
+</head>
+<body>
+<div class="topline"><div class="container"><span>سامانه حراجی و رقابت اسب‌های مسابقه‌ای</span><span>نسخه نمایشی رابط کاربری · اطلاعات و مبالغ آزمایشی</span></div></div>
+<header><div class="container nav">
+ <a class="brand" href="#"><span class="brand-mark">♞</span><span>اسب‌دوانی<span style="color:var(--blue)">.</span></span></a>
+ <nav class="navlinks" id="navlinks"><a href="#races">مسابقات</a><a href="#games">حراجی‌ها</a><a href="#my-picks">اسب‌های انتخابی من</a><a href="#results">نتایج</a></nav>
+ <div class="nav-actions"><span class="wallet-mini">کیف پول: <b id="navWallet">۱۲,۵۰۰,۰۰۰</b> تومان</span><button class="btn btn-primary btn-sm" onclick="showToast('این نسخه نمایشی است؛ درگاه پرداخت متصل نیست.')">＋ شارژ کیف پول</button><button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="container hero-grid">
+ <div><span class="eyebrow"><i class="live-dot"></i> مسابقات هفتگی · حراجی آنلاین</span><h1>هیجان مسابقه،<br>در لحظه تصمیم بگیر.</h1><p>مسابقات اسب‌دوانی، حراجی‌های زنده و پیش‌بینی رتبه اسب‌ها را در یک محیط ساده و شفاف دنبال کنید. جزئیات هر کورس و انتخاب‌های شما همیشه در دسترس است.</p><div class="hero-actions"><a class="btn btn-primary" href="#games">مشاهده حراجی‌ها ←</a><a class="btn btn-light" href="#my-picks">اسب‌های انتخابی من</a></div><div class="hero-stats"><div class="stat"><strong>۳ روز</strong><span>سه نوبت حراجی</span></div><div class="stat"><strong>۱۴</strong><span>اسب در کورس نمونه</span></div><div class="stat"><strong>۲۰:۰۰</strong><span>شروع هر روز</span></div></div></div>
+ <div class="hero-art"><div class="track"><div class="horse-emoji">🐎</div><div class="track-label">هفته دوازدهم · پیست نمونه</div></div><div class="float-card fc-one">وضعیت مسابقه<b style="color:var(--green)">در انتظار شروع</b></div><div class="float-card fc-two">کورس فعال<b>کورس شماره ۱</b></div></div>
+</div></section>
+<section class="section" id="races"><div class="container">
+ <div class="section-head"><div><h2>مسابقات این هفته</h2><p>هر دوره در سه روز متوالی، هر روز ساعت ۲۰ آغاز می‌شود. اسب‌ها به‌ترتیب و یکی‌یکی وارد حراجی می‌شوند.</p></div><span class="pill">● دوره فعال</span></div>
+ <div class="race-overview">
+  <div class="info-card"><div class="info-icon">🏁</div><div><small>عنوان دوره</small><b>هفته دوازدهم</b></div></div>
+  <div class="info-card"><div class="info-icon">🐎</div><div><small>کورس انتخاب‌شده</small><b>کورس شماره ۱</b></div></div>
+  <div class="info-card"><div class="info-icon">📍</div><div><small>مسافت و کلاس</small><b>۱۲۰۰ متر · کلاس آزاد</b></div></div>
+ </div>
+ <div class="race-toolbar" id="games"><div class="tabs">
+  <button class="tab active" data-tab="auction1" onclick="switchTab(this)">حراجی آزاد</button>
+  <button class="tab" data-tab="auction2" onclick="switchTab(this)">حراجی اسب‌های کنار</button>
+  <button class="tab" data-tab="head" onclick="switchTab(this)">اسب به اسب</button>
+  <button class="tab" data-tab="predict" onclick="switchTab(this)">پیش‌بر، میان‌بر، پی‌بر</button>
+ </div><select class="race-select" aria-label="انتخاب کورس"><option>کورس شماره ۱</option><option>کورس شماره ۲</option><option>کورس شماره ۳</option><option>کورس شماره ۴</option><option>کورس شماره ۵</option><option>کورس شماره ۶</option></select></div>
+ <div class="game-layout">
+  <div class="game-main">
+   <div class="game-card" id="auctionPanel">
+    <div class="game-title"><div><h3 id="gameHeading">حراجی آزاد · نوبت اسب شماره ۱</h3><p id="gameSub">در هر لحظه فقط یک اسب وارد حراجی می‌شود؛ پس از پایان مهلت، برنده مشخص و اسب بعدی فعال می‌شود.</p></div><span class="pill"><i class="live-dot"></i> حراجی مرحله‌ای</span></div>
+    <div class="race-overview" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:16px">
+      <div class="info-card"><div class="info-icon">🏁</div><div><small>کورس جاری</small><b id="currentCourse">کورس ۱ از ۶</b></div></div>
+      <div class="info-card"><div class="info-icon">🐎</div><div><small>نوبت حراج</small><b id="currentHorseNo">اسب ۱ از ۱۴</b></div></div>
+      <div class="info-card"><div class="info-icon">⏱</div><div><small>وضعیت</small><b id="auctionStatus">در انتظار اولین پیشنهاد</b></div></div>
+    </div>
+    <div id="activeHorseCard" class="horse-card" style="padding:18px;border:2px solid var(--blue);background:#f8fafb">
+      <div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap">
+       <span class="silk" id="activeSilk" style="background:#28785e;width:58px;height:64px;font-size:23px">۱</span>
+       <div style="flex:1"><div class="muted" style="font-size:12px">اسب در حال حراج</div><div class="horse-name" id="activeHorseName" style="font-size:21px;margin:3px 0">آذرخش</div><div class="horse-meta" id="activeHorseOwner">مربی: امیر رضایی</div></div>
+       <div><div class="muted" style="font-size:11px">بالاترین پیشنهاد</div><div class="price" style="font-size:21px" id="activeHorsePrice">۵۰,۰۰۰ تومان</div></div>
+      </div>
+      <div class="input-row" style="margin-top:17px"><input id="liveBidInput" type="number" min="100000" step="50000" placeholder="مبلغ پیشنهاد خود را وارد کنید"><button class="btn btn-primary" onclick="submitLiveBid()">ثبت پیشنهاد</button></div>
+      <div class="muted" style="font-size:11px;margin-top:8px">قیمت پایه نمونه: ۵۰,۰۰۰ تومان · هر پیشنهاد جدید، مهلت ۴ ثانیه‌ای را از نو آغاز می‌کند.</div>
+    </div>
+    <div class="race-toolbar"><b style="font-size:14px">ترتیب اسب‌های همین کورس</b><span class="muted" style="font-size:11px">اسب فعال مشخص شده؛ بقیه تا رسیدن نوبت در صف هستند.</span></div>
+    <div class="horse-grid" id="horseQueue"></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:15px"><button class="btn btn-light btn-sm" onclick="demoNextHorse()">رفتن به اسب بعدی (دمو)</button><button class="btn btn-dark btn-sm" onclick="startNextCourse()">پایان کورس و شروع کورس بعدی (دمو)</button></div>
+   </div>
+   <div class="game-card hidden" id="headPanel">
+    <div class="game-title"><div><h3>رقابت اسب به اسب</h3><p>دو اسب منتخب مدیریت؛ تعداد انتخاب معتبر دو طرف باید برابر باشد.</p></div><span class="pill">حداکثر ۵ انتخاب برای هر کاربر</span></div>
+    <div class="race-overview" style="grid-template-columns:1fr 1fr;margin-bottom:15px">
+      <div class="info-card"><div class="silk" style="background:#526885">۱</div><div><small>اسب شماره ۱</small><b>قهرمان آبی</b></div></div>
+      <div class="info-card"><div class="silk" style="background:#a64d51">۲</div><div><small>اسب شماره ۲</small><b>تندر سرخ</b></div></div>
+    </div>
+    <div class="prediction-grid">
+      <div class="prediction-card"><h4>انتخاب اسب شماره ۱</h4><p>هر انتخاب: ۵۰۰,۰۰۰ تومان</p><input class="field" id="headOne" type="number" min="0" max="5" value="1"><button class="btn btn-primary" style="width:100%" onclick="addHead(1)">ثبت انتخاب</button></div>
+      <div class="prediction-card"><h4>انتخاب اسب شماره ۲</h4><p>هر انتخاب: ۵۰۰,۰۰۰ تومان</p><input class="field" id="headTwo" type="number" min="0" max="5" value="1"><button class="btn btn-primary" style="width:100%" onclick="addHead(2)">ثبت انتخاب</button></div>
+      <div class="prediction-card"><h4>وضعیت جفت‌ها</h4><p>تعداد انتخاب‌های برابر دو طرف وارد رقابت می‌شود. انتخاب اضافه در پایان مهلت به کیف پول برمی‌گردد.</p><div class="wallet-box"><span>جفت معتبر فعلی</span><strong id="pairs">۰ جفت</strong></div></div>
+    </div>
+    <p class="muted" style="font-size:12px;line-height:2">در نمونه واقعی، تعداد انتخاب‌ها، سقف پنج انتخاب برای هر کاربر، رزرو موجودی، زمان بسته‌شدن و استرداد انتخاب‌های اضافه باید سمت سرور کنترل شوند.</p>
+   </div>
+   <div class="game-card hidden" id="predictPanel">
+    <div class="game-title"><div><h3>پیش‌بینی رتبه اسب‌ها</h3><p>ضریب هر اسب و هر نوع پیش‌بینی را مدیریت تعیین می‌کند. ضریب شامل اصل مبلغ و سود است.</p></div><span class="pill">بدون کمیسیون مدیر</span></div>
+    <div class="prediction-grid">
+     <div class="prediction-card"><h4>پیش‌بر</h4><p>فقط مقام اول برنده است.</p><select class="horse-select" id="preHorse"></select><div class="odds">ضریب نمونه: ۲٫۱</div><input class="field" id="preAmount" type="number" placeholder="مبلغ دلخواه (تومان)"><button class="btn btn-primary" style="width:100%" onclick="addPrediction('پیش‌بر','preHorse','preAmount',2.1)">ثبت پیش‌بر</button></div>
+     <div class="prediction-card"><h4>میان‌بر</h4><p>مقام اول یا دوم برنده است.</p><select class="horse-select" id="midHorse"></select><div class="odds">ضریب نمونه: ۱٫۹</div><input class="field" id="midAmount" type="number" placeholder="مبلغ دلخواه (تومان)"><button class="btn btn-primary" style="width:100%" onclick="addPrediction('میان‌بر','midHorse','midAmount',1.9)">ثبت میان‌بر</button></div>
+     <div class="prediction-card"><h4>پی‌بر</h4><p>مقام اول، دوم یا سوم برنده است.</p><select class="horse-select" id="piHorse"></select><div class="odds">ضریب نمونه: ۱٫۵</div><input class="field" id="piAmount" type="number" placeholder="مبلغ دلخواه (تومان)"><button class="btn btn-primary" style="width:100%" onclick="addPrediction('پی‌بر','piHorse','piAmount',1.5)">ثبت پی‌بر</button></div>
+    </div>
+   </div>
+   <div class="game-card" id="results" style="margin-top:16px">
+    <div class="game-title"><div><h3>جدول اسب‌های کورس</h3><p>رتبه‌ها پس از پایان مسابقه توسط مدیریت ثبت می‌شوند.</p></div><span class="pill">نتایج نمونه</span></div>
+    <div class="table-wrap"><table><thead><tr><th>مقام</th><th>شماره</th><th>نام اسب</th><th>پیش‌بر</th><th>میان‌بر</th><th>پی‌بر</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+   </div>
+   <div class="admin-strip"><div><b>مدیریت مسابقات و نتایج</b><div class="muted" style="font-size:12px;margin-top:4px">ثبت کورس‌ها، اسب‌ها، ضرایب، نتایج، گزارش مالی و تسویه در پنل مدیریت</div></div><button class="btn btn-dark btn-sm" onclick="toggleAdmin()">نمایش پنل نمونه مدیریت</button></div>
+   <div class="admin-view hidden" id="adminView"><h3 style="margin-top:0">پنل مدیریت · نمایشی</h3><div class="race-overview"><div><label>وضعیت کورس</label><select class="field"><option>در انتظار شروع</option><option>در حال اجرا</option><option>پایان‌یافته</option></select></div><div><label>حداقل افزایش پیشنهاد</label><input class="field" value="۵۰,۰۰۰ تومان"></div><div><label>کمیسیون مدل‌های ۱ تا ۳</label><input class="field" value="۸٪" disabled></div></div><h4>ثبت رتبه اسب‌ها</h4><div class="table-wrap"><table><thead><tr><th>اسب</th><th>رتبه نهایی</th><th>وضعیت</th></tr></thead><tbody id="adminResults"></tbody></table></div><p class="muted" style="font-size:12px">این بخش صرفاً پیش‌نمایش رابط کاربری است؛ ذخیره امن، تأیید دومرحله‌ای و تسویه واقعی در نسخه متصل به Backend پیاده‌سازی می‌شوند.</p></div>
+  </div>
+  <aside class="sidebar">
+   <div class="panel"><h3>وضعیت حراجی</h3><div class="countdown"><small>زمان باقی‌مانده پیشنهاد</small><div class="timer" id="timer">۰۰:۰۴</div><div class="timer-note" id="timerNote">با ثبت پیشنهاد جدید آغاز می‌شود</div></div><div class="activity-list" style="margin-top:14px"><div class="activity"><span>قیمت پایه</span><b>۵۰,۰۰۰ تومان</b></div><div class="activity"><span>آخرین پیشنهاد</span><b id="lastBid">۵۰,۰۰۰ تومان</b></div><div class="activity"><span>پیشنهاددهنده</span><b id="lastBidder">—</b></div></div></div>
+   <div class="panel"><h3>کیف پول من</h3><div class="wallet-box"><span>موجودی قابل استفاده</span><strong id="walletBalance">۱۲,۵۰۰,۰۰۰ تومان</strong></div><button class="btn btn-light" style="width:100%;margin-top:10px" onclick="showToast('اتصال درگاه در نسخه نهایی انجام می‌شود.')">＋ افزایش موجودی</button><div class="activity-list" style="margin-top:14px"><div class="activity"><span>موجودی رزروشده</span><b id="reserved">۰ تومان</b></div><div class="activity"><span>کمیسیون مدل‌های ۱ تا ۳</span><b>۸٪</b></div><div class="activity"><span>کمیسیون پیش‌بینی</span><b>۰٪</b></div></div></div>
+   <div class="panel" id="my-picks"><h3>اسب‌های انتخابی من <span class="pill" id="pickCount">۰</span></h3><div class="my-picks" id="myPicks"><p class="muted" style="font-size:12px">هنوز انتخابی ثبت نکرده‌اید.</p></div><button class="btn btn-light btn-sm" style="width:100%;margin-top:12px" onclick="showToast('همه انتخاب‌ها در همین پنل نمایش داده می‌شوند.')">مشاهده همه انتخاب‌ها</button></div>
+   <div class="panel"><h3>آخرین فعالیت‌ها</h3><div class="activity-list"><div class="activity"><span>کورس ۱</span><b>در انتظار شروع</b></div><div class="activity"><span>حراجی آزاد</span><b>آماده‌سازی</b></div><div class="activity"><span>نتایج نهایی</span><b>اعلام نشده</b></div></div></div>
+  </aside>
+ </div>
+</div></section>
+</main>
+<footer><div class="container footer-grid"><div><div class="brand"><span class="brand-mark">♞</span><span>اسب‌دوانی</span></div><p>سامانه یکپارچه مدیریت مسابقات، حراجی اسب‌ها و پیش‌بینی نتایج. این فایل یک نمونه تعاملی فرانت‌اند است و برای استفاده واقعی باید به سرور، پایگاه داده و درگاه پرداخت متصل شود.</p></div><div class="footer-links"><a href="#races">مسابقات</a><a href="#games">حراجی‌ها</a><a href="#my-picks">انتخاب‌های من</a><a href="#results">نتایج</a></div></div></footer>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+let wallet=12500000,reserved=0,selectedHorse=null,activeTab="auction1",picks=[],headCounts=[0,0],bidTimer=null,timeLeft=4;
+let courseIndex=0,horseIndex=0,auctionRound=1,auctionStarted=false,currentBid=50000,currentBidder="—",currentHorseClosed=false;
+const courseCount=6, excludedHorseNumbers=[4,8,12]; // نمونه: اسب‌های کنارگذاشته‌شده در مدل دوم
+const fmt=n=>Math.round(n).toLocaleString('fa-IR');
+function horsesForCourse(){return horses;} // در نسخه واقعی، هر کورس فهرست مستقل اسب‌های خودش را دارد.
+function currentHorse(){return horsesForCourse()[horseIndex]||null;}
+function renderHorses(){
+ const h=currentHorse();
+ document.getElementById('preHorse').innerHTML=horses.map(x=>`<option value="${x.n}">اسب ${x.n} · ${x.name}</option>`).join('');
+ document.getElementById('midHorse').innerHTML=document.getElementById('preHorse').innerHTML;
+ document.getElementById('piHorse').innerHTML=document.getElementById('preHorse').innerHTML;
+ document.getElementById('resultsBody').innerHTML=horses.map(x=>`<tr><td><span class="rank">${x.rank}</span></td><td>${x.n}</td><td>${x.name}</td><td><span class="odds">${x.pre}</span></td><td><span class="odds">${x.mid}</span></td><td><span class="odds">${x.pi}</span></td></tr>`).join('');
+ document.getElementById('adminResults').innerHTML=horses.map(x=>`<tr><td>${x.n} · ${x.name}</td><td><select class="field" style="min-width:100px"><option>ثبت نشده</option>${[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(y=>`<option>${y}</option>`).join('')}</select></td><td>در انتظار ثبت</td></tr>`).join('');
+ renderAuctionStep();
+}
+function renderAuctionStep(){
+ const h=currentHorse(), list=horsesForCourse();
+ if(!h){document.getElementById('activeHorseName').textContent='پایان دوره';return;}
+ document.getElementById('currentCourse').textContent=`کورس ${courseIndex+1} از ${courseCount}`;
+ document.getElementById('currentHorseNo').textContent=`اسب ${horseIndex+1} از ${list.length}`;
+ document.getElementById('activeSilk').textContent=h.n;document.getElementById('activeSilk').style.background=h.color;
+ document.getElementById('activeHorseName').textContent=h.name;document.getElementById('activeHorseOwner').textContent=h.owner;
+ document.getElementById('activeHorsePrice').textContent=fmt(currentBid)+' تومان';
+ document.getElementById('lastBid').textContent=fmt(currentBid)+' تومان';document.getElementById('lastBidder').textContent=currentBidder;
+ document.getElementById('auctionStatus').textContent=auctionStarted?'مهلت پیشنهاد فعال است':'در انتظار اولین پیشنهاد';
+ document.getElementById('horseQueue').innerHTML=list.map((x,i)=>{
+ const excluded=activeTab==='auction2'&&excludedHorseNumbers.includes(x.n),done=i<horseIndex;
+ return `<div class="queue-card ${i===horseIndex?'current':''} ${done?'done':''} ${excluded?'reserved':''}"><div class="horse-top"><span class="silk" style="background:${x.color};width:30px;height:34px;font-size:13px">${x.n}</span><b style="font-size:12px">${x.name}</b></div><div class="queue-state">${excluded?'کنار گذاشته‌شده · خارج از حراجی':done?'حراجی این اسب تمام شده':i===horseIndex?'● در حال حراج':'در صف حراج'}</div></div>`;
+ }).join('');
+}
+function switchTab(btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');activeTab=btn.dataset.tab;
+ const auction=activeTab==="auction1"||activeTab==="auction2";document.getElementById('auctionPanel').classList.toggle('hidden',!auction);document.getElementById('headPanel').classList.toggle('hidden',activeTab!=="head");document.getElementById('predictPanel').classList.toggle('hidden',activeTab!=="predict");
+ document.getElementById('gameHeading').textContent=activeTab==="auction2"?"حراجی مرحله‌ای با اسب‌های کنارگذاشته‌شده":"حراجی آزاد مرحله‌ای";
+ horseIndex=0;currentBid=50000;currentBidder='—';auctionStarted=false;clearInterval(bidTimer);renderAuctionStep();
+ if(activeTab==="auction2")showToast('اسب‌های نمونه ۴، ۸ و ۱۲ از صف حراجی حذف شده‌اند و فقط نمایش داده می‌شوند.');
+}
+function submitLiveBid(){
+ const h=currentHorse(), amount=Number(document.getElementById('liveBidInput').value);
+ if(!h){showToast('اسب فعالی برای حراج وجود ندارد.');return}
+ if(activeTab==='auction2'&&excludedHorseNumbers.includes(h.n)){demoNextHorse();return}
+ if(!amount||amount<=currentBid){showToast('پیشنهاد باید از مبلغ فعلی بیشتر باشد.');return}
+ if(amount>wallet-reserved){showToast('موجودی قابل استفاده کافی نیست.');return}
+ if(!auctionStarted){auctionStarted=true;document.getElementById('timerNote').textContent='۴ ثانیه تا بسته‌شدن پیشنهاد';}
+ currentBid=amount;currentBidder='شما';reserved+=amount;
+ document.getElementById('liveBidInput').value='';renderAuctionStep();renderPicks();
+ clearInterval(bidTimer);timeLeft=4;tick();
+ bidTimer=setInterval(()=>{timeLeft--;tick();if(timeLeft<=0){clearInterval(bidTimer);finalizeCurrentHorse();}},1000);
+}
+function tick(){document.getElementById('timer').textContent='۰۰:۰'+Math.max(0,timeLeft).toLocaleString('fa-IR')}
+function finalizeCurrentHorse(){
+ const h=currentHorse();if(!h)return;
+ document.getElementById('timerNote').textContent=currentBidder==='—'?'بدون پیشنهاد · مبلغ صفر':'پیشنهاد نهایی شد · برنده: '+currentBidder;
+ document.getElementById('auctionStatus').textContent=currentBidder==='—'?'بدون فروش':'فروخته شد';
+ if(currentBidder!=='—'){picks.push({type:activeTab==='auction2'?'حراجی اسب‌های کنار':'حراجی آزاد',horse:h,amount:currentBid});renderPicks();}
+ setTimeout(()=>demoNextHorse(),1200);
+}
+function demoNextHorse(){
+ clearInterval(bidTimer);const list=horsesForCourse();horseIndex++;
+ if(activeTab==='auction2'){while(horseIndex<list.length&&excludedHorseNumbers.includes(list[horseIndex].n))horseIndex++;}
+ if(horseIndex>=list.length){showToast('اسب‌های این کورس تمام شدند؛ کورس بعدی را شروع کنید.');document.getElementById('auctionStatus').textContent='پایان اسب‌های این کورس';return;}
+ currentBid=50000;currentBidder='—';auctionStarted=false;timeLeft=4;document.getElementById('timer').textContent='۰۰:۰۴';document.getElementById('timerNote').textContent='با اولین پیشنهاد آغاز می‌شود';renderAuctionStep();
+}
+function startNextCourse(){if(courseIndex+1>=courseCount){showToast('تمام کورس‌های این دوره به پایان رسیده‌اند.');return}courseIndex++;horseIndex=0;currentBid=50000;currentBidder='—';auctionStarted=false;renderAuctionStep();showToast('کورس '+(courseIndex+1)+' شروع شد؛ حراج اسب اول.')}
+function addHead(side){const input=document.getElementById(side===1?'headOne':'headTwo');const count=Number(input.value);if(!Number.isInteger(count)||count<0||count>5){showToast('حداکثر ۵ انتخاب برای هر کاربر مجاز است.');return}if(count*500000>wallet-reserved){showToast('موجودی کافی نیست.');return}headCounts[side-1]=count;document.getElementById('pairs').textContent=Math.min(...headCounts).toLocaleString('fa-IR')+' جفت';showToast('تعداد انتخاب نمونه ثبت شد. در نسخه واقعی مبلغ رزرو می‌شود.')}
+function addPrediction(type,selectId,amountId,odds){const amount=Number(document.getElementById(amountId).value),horse=horses.find(h=>h.n===Number(document.getElementById(selectId).value));if(!amount||amount<=0){showToast('مبلغ انتخاب را وارد کنید.');return}if(amount>wallet-reserved){showToast('موجودی قابل استفاده کافی نیست.');return}reserved+=amount;picks.push({type,horse,amount,odds});renderPicks();showToast('انتخاب آزمایشی ثبت شد. دریافتی احتمالی: '+fmt(amount*odds)+' تومان')}
+function renderPicks(){document.getElementById('pickCount').textContent=picks.length.toLocaleString('fa-IR');document.getElementById('myPicks').innerHTML=picks.length?picks.map(p=>`<div class="pick-row"><span class="silk" style="background:${p.horse.color}">${p.horse.n}</span><div><b>${p.horse.name}</b><small>${p.type} · ${fmt(p.amount)} تومان</small></div><b style="font-size:11px">${p.odds?'×'+p.odds:'ثبت'}</b></div>`).join(''):'<p class="muted" style="font-size:12px">هنوز انتخابی ثبت نکرده‌اید.</p>';document.getElementById('reserved').textContent=fmt(reserved)+' تومان';document.getElementById('walletBalance').textContent=fmt(wallet-reserved)+' تومان';document.getElementById('navWallet').textContent=fmt(wallet-reserved)}
+function toggleAdmin(){document.getElementById('adminView').classList.toggle('hidden')}
+let toastTimer;function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
+renderHorses();renderPicks();
+
+</script>
+</body></html>
